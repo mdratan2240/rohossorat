@@ -27,6 +27,11 @@ a{color:inherit}.wrap{width:min(1040px,100% - 28px);margin:auto}
 header{padding:24px 0 20px;border-bottom:1px solid var(--line);background:#0b0b12cc}
 .brandrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:26px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--accent)}.tag{color:var(--muted);font-size:14px;margin-top:0}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav a,.pill{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;text-decoration:none;font-size:14px}
+.language-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.language-tools label{font-size:13px;color:var(--muted)}
+.language-tools select{width:auto;min-width:145px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+.language-tools .hint{flex-basis:100%;margin:0}
+.language-tools .btn{font-size:14px;padding:8px 12px}
 .hero{padding:32px 0 24px}.eyebrow{color:var(--gold);font-size:13px;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.2;margin:8px 0 12px}.hero p{color:var(--muted);max-width:690px;margin:0 0 20px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:10px;background:var(--accent);color:#171020;font-weight:800;padding:11px 16px;text-decoration:none;cursor:pointer;font:inherit}.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .note{border:1px solid #5d4a6c;background:#21172a;color:#e8d8f5;border-radius:12px;padding:12px 14px;font-size:13px;margin:15px 0 22px}
@@ -89,6 +94,14 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:22px 0 35px;colo
 <header><div class="wrap">
  <div class="brandrow"><div><div class="brand">🌒 রহস্য<span>রাত</span></div><p class="tag" id="subtitle">বাংলা ভূত, জিন ও রহস্যের গল্প</p></div><span class="pill">গল্পের জগৎ • কল্পকাহিনি</span></div>
  <nav><a href="#stories">গল্প পড়ুন</a><a href="#about">আমাদের সম্পর্কে</a></nav>
+ <div class="language-tools" aria-label="ওয়েবসাইটের ভাষা পরিবর্তন">
+  <label for="siteLanguage">🌐 ভাষা নির্বাচন</label>
+  <select id="siteLanguage" aria-label="যে ভাষায় পড়তে চান">
+   <option value="en" selected>English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
+  </select>
+  <button class="btn alt" id="translateSiteBtn" type="button">অনুবাদ করুন</button>
+  <p class="hint">Google Translate-এর মাধ্যমে আরও উপলভ্য ভাষাও বেছে নিতে পারবেন।</p>
+ </div>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -188,6 +201,14 @@ function render(){
  document.querySelectorAll(".read").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openStory(link.dataset.storyId,true);}));
 }
 document.getElementById("storySearch").addEventListener("input",render);
+
+// Translate the currently open page/story through Google Translate.
+// This does not require an API key and leaves the original Bengali content unchanged.
+document.getElementById("translateSiteBtn").addEventListener("click",()=>{
+ const language=document.getElementById("siteLanguage").value||"en";
+ const target="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(location.href);
+ window.open(target,"_blank","noopener,noreferrer");
+});
 let currentStory=null;
 function openStory(storyId,updateUrl=false){
  const s=allStories().find(item=>String(item.id)===String(storyId)); if(!s)return;
