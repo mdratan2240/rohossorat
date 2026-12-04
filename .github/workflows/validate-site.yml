@@ -54,3 +54,4 @@ jobs:
           node --check /tmp/admin.html.mjs
           node --check netlify/functions/sitemap.mjs
           node --check netlify/functions/story-meta.mjs
+          node --test tests/*.test.mjs
