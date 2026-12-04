@@ -38,6 +38,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav a,.pill{background:v
 .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:24px}.sectionhead p{margin:0;color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .storycard{background:linear-gradient(150deg,#1b1a29,#11111b);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.storycard .cover{width:100%;height:170px;object-fit:cover;display:block}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}.readerMedia audio{width:100%;margin:12px 0}
 .art{height:130px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 120%,#684079,#21152d 50%,#12121d);border-bottom:1px solid var(--line)}
 .storybody{padding:16px;display:flex;flex-direction:column;flex:1}.category{color:var(--gold);font-size:12px;font-weight:750}.storybody h3{margin:5px 0;font-size:20px;line-height:1.4}.storybody p{margin:6px 0 14px;color:var(--muted);font-size:14px}.storybody .btn{margin-top:auto;align-self:flex-start}
 .reader{margin-top:24px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:none}.reader h2{line-height:1.4}.reader p{white-space:pre-line}.reader .meta{color:var(--muted);font-size:13px}.readerActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
@@ -196,7 +197,7 @@ function render(){
  document.getElementById("storyCount").textContent=term
   ? stories.length+"টি গল্প পাওয়া গেছে (মোট "+all.length+"টি)"
   : all.length+"টি গল্প";
- document.getElementById("storyGrid").innerHTML=stories.map(s=>`<article class="storycard"><div class="art" aria-hidden="true">${s.category?.includes("জিন")?"🕯️":s.category?.includes("গ্রাম")?"🌾":"🌘"}</div><div class="storybody"><div class="category">${esc(s.category||"রহস্য")}</div><h3>${esc(s.title)}</h3><p>${esc(s.summary||"")}</p><a class="btn read" href="${storyUrl(s.id)}" data-story-id="${esc(s.id)}">গল্প পড়ুন →</a></div></article>`).join("");
+ document.getElementById("storyGrid").innerHTML=stories.map(s=>`<article class="storycard">${s.imageUrl?`<img class="cover" src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের কভার")}" loading="lazy">`:`<div class="art" aria-hidden="true">${s.category?.includes("জিন")?"🕯️":s.category?.includes("গ্রাম")?"🌾":"🌘"}</div>`}<div class="storybody"><div class="category">${esc(s.category||"রহস্য")}</div><h3>${esc(s.title)}</h3><p>${esc(s.summary||"")}</p><a class="btn read" href="${storyUrl(s.id)}" data-story-id="${esc(s.id)}">গল্প পড়ুন →</a></div></article>`).join("");
  document.getElementById("noResults").style.display=stories.length?"none":"block";
  document.querySelectorAll(".read").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openStory(link.dataset.storyId,true);}));
 }
@@ -217,7 +218,7 @@ function openStory(storyId,updateUrl=false){
  document.getElementById("readerMeta").textContent=(s.category||"রহস্য")+" • কল্পকাহিনি";
  document.getElementById("readerTitle").textContent=s.title||"";
  const body=s.content||s.text||"";
- document.getElementById("readerText").innerHTML=body.split(/\n\s*\n/).map(p=>"<p>"+esc(p)+"</p>").join("");
+ document.getElementById("readerText").innerHTML=(s.imageUrl?`<div class="readerMedia"><img src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের ছবি")}"></div>`:"")+(s.audioUrl?`<div class="readerMedia"><audio controls preload="none" src="${esc(s.audioUrl)}">আপনার ব্রাউজার অডিও চালাতে পারছে না।</audio></div>`:"")+body.split(/\n\s*\n/).map(p=>"<p>"+esc(p)+"</p>").join("");
  document.getElementById("shareMessage").textContent="";
  if(updateUrl){history.pushState({story:s.id},"",storyUrl(s.id));}
  const r=document.getElementById("reader");r.style.display="block";r.scrollIntoView({behavior:"smooth",block:"start"});
