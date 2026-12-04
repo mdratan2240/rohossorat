@@ -1,0 +1,55 @@
+name: Validate website files
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Extract and check browser JavaScript
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class ModuleScriptExtractor(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_module = False
+                  self.parts = []
+                  self.current = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script" and dict(attrs).get("type") == "module":
+                      self.in_module = True
+                      self.current = []
+
+              def handle_data(self, data):
+                  if self.in_module:
+                      self.current.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.in_module:
+                      self.parts.append("".join(self.current))
+                      self.in_module = False
+
+          for filename in ("index.html", "admin.html"):
+              parser = ModuleScriptExtractor()
+              parser.feed(Path(filename).read_text(encoding="utf-8"))
+              if not parser.parts:
+                  raise SystemExit(f"No module script found in {filename}")
+              Path(f"/tmp/{filename}.mjs").write_text("\\n".join(parser.parts), encoding="utf-8")
+          PY
+          node --check /tmp/index.html.mjs
+          node --check /tmp/admin.html.mjs
+          node --check netlify/functions/sitemap.mjs
