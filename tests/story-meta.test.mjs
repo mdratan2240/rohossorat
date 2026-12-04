@@ -61,6 +61,18 @@ test("returns story-specific SEO tags and Article JSON-LD for a published story"
   } finally { restore(); }
 });
 
+test("reports Firestore permission failures instead of falsely saying story is missing", async () => {
+  process.env.FIREBASE_API_KEY = "test-key";
+  globalThis.fetch = async (url) => String(url).endsWith("/index.html")
+    ? new Response("<html><head></head><body></body></html>")
+    : new Response("permission denied", { status: 403 });
+  try {
+    const response = await storyMeta(new Request("https://example.test/.netlify/functions/story-meta?id=story123"));
+    assert.equal(response.status, 502);
+    assert.match(await response.text(), /Unable to verify story access/);
+  } finally { restore(); }
+});
+
 test("does not expose unpublished stories", async () => {
   process.env.FIREBASE_API_KEY = "test-key";
   globalThis.fetch = async (url) => String(url).endsWith("/index.html")
