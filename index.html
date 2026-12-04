@@ -31,14 +31,14 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav a,.pill{background:v
 .language-tools label{font-size:13px;color:var(--muted)}
 .language-tools select{width:auto;min-width:145px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
 .language-tools .hint{flex-basis:100%;margin:0}
-.language-tools .btn{font-size:14px;padding:8px 12px}
+.language-tools .btn{font-size:14px;padding:8px 12px}.header-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.searchbar{display:flex;gap:8px;flex-wrap:wrap}.searchbar input{flex:1;min-width:190px}.searchbar select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.light{--bg:#f5f0fa;--panel:#fff;--panel2:#eee8f5;--text:#241b2b;--muted:#665d70;--accent:#6b3fa0;--line:#d8cfe2;--gold:#875a14}.light body{background:radial-gradient(ellipse at top,#eee3f8 0,#f8f6fb 48%);color:var(--text)}.light header{background:#ffffffdd}.light .storycard{background:linear-gradient(150deg,#fff,#f5f1fa)}.light .audio-caption{background:#f4eff8;color:#241b2b}
 .hero{padding:32px 0 24px}.eyebrow{color:var(--gold);font-size:13px;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.2;margin:8px 0 12px}.hero p{color:var(--muted);max-width:690px;margin:0 0 20px}
 .actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:10px;background:var(--accent);color:#171020;font-weight:800;padding:11px 16px;text-decoration:none;cursor:pointer;font:inherit}.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .note{border:1px solid #5d4a6c;background:#21172a;color:#e8d8f5;border-radius:12px;padding:12px 14px;font-size:13px;margin:15px 0 22px}
 .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:24px}.sectionhead p{margin:0;color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .storycard{background:linear-gradient(150deg,#1b1a29,#11111b);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.storycard .cover{width:100%;height:170px;object-fit:cover;display:block}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}.audio-player{margin:16px 0 20px;padding:16px;background:linear-gradient(135deg,#241832,#151521);border:1px solid #59416d;border-radius:14px}.audio-player .audio-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;color:#eadbff}.audio-player .audio-subtitle{display:block;color:var(--muted);font-size:12px;margin-top:2px}.audio-player audio{display:block;width:100%;min-height:44px;margin-top:10px}.audio-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 9px;border:1px solid #59416d;border-radius:20px;color:#eadbff;font-size:12px}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}
+.storycard .cover{width:100%;height:170px;object-fit:cover;display:block}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}.audio-player{margin:16px 0 20px;padding:16px;background:linear-gradient(135deg,#241832,#151521);border:1px solid #59416d;border-radius:14px}.audio-player .audio-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;color:#eadbff}.audio-player .audio-subtitle{display:block;color:var(--muted);font-size:12px;margin-top:2px}.audio-player audio{display:block;width:100%;min-height:44px;margin-top:10px}.audio-player select{display:block;width:100%;margin:5px 0 10px;padding:9px;background:#0f0f18;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}.audio-caption{min-height:48px;margin-top:10px;padding:10px 12px;text-align:center;background:#0b0b12;border:1px solid var(--line);border-radius:9px;color:#fff;font-size:16px;white-space:pre-line}.audio-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 9px;border:1px solid #59416d;border-radius:20px;color:#eadbff;font-size:12px}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}
 .art{height:130px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 120%,#684079,#21152d 50%,#12121d);border-bottom:1px solid var(--line)}
 .storybody{padding:16px;display:flex;flex-direction:column;flex:1}.category{color:var(--gold);font-size:12px;font-weight:750}.storybody h3{margin:5px 0;font-size:20px;line-height:1.4}.storybody p{margin:6px 0 14px;color:var(--muted);font-size:14px}.storybody .btn{margin-top:auto;align-self:flex-start}
 .reader{margin-top:24px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:none}.reader h2{line-height:1.4}.reader p{white-space:pre-line}.reader .meta{color:var(--muted);font-size:13px}.readerActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
@@ -93,15 +93,14 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:22px 0 35px;colo
 </head>
 <body>
 <header><div class="wrap">
- <div class="brandrow"><div><div class="brand">🌒 রহস্য<span>রাত</span></div><p class="tag" id="subtitle">বাংলা ভূত, জিন ও রহস্যের গল্প</p></div><span class="pill">গল্পের জগৎ • কল্পকাহিনি</span></div>
+ <div class="brandrow"><div><div class="brand">🌒 রহস্য<span>রাত</span></div><p class="tag" id="subtitle">বাংলা ভূত, জিন ও রহস্যের গল্প</p></div><div class="header-tools"><span class="pill">গল্পের জগৎ • কল্পকাহিনি</span><button class="btn alt" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️/🌙</button></div></div>
  <nav><a href="#stories">গল্প পড়ুন</a><a href="#about">আমাদের সম্পর্কে</a></nav>
  <div class="language-tools" aria-label="ওয়েবসাইটের ভাষা পরিবর্তন">
   <label for="siteLanguage">🌐 ভাষা নির্বাচন</label>
   <select id="siteLanguage" aria-label="যে ভাষায় পড়তে চান">
-   <option value="en" selected>English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
+   <option value="bn" selected>বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
   </select>
-  <button class="btn alt" id="translateSiteBtn" type="button">অনুবাদ করুন</button>
-  <p class="hint">Google Translate-এর মাধ্যমে আরও উপলভ্য ভাষাও বেছে নিতে পারবেন।</p>
+  <p class="hint">ভাষা নির্বাচন করলেই অনুবাদ শুরু হবে। বাংলা বেছে নিলে মূল গল্পে ফিরবেন।</p>
  </div>
 </div></header>
 <main class="wrap">
@@ -115,10 +114,10 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:22px 0 35px;colo
 <section id="stories">
  <div class="sectionhead"><h2>📚 গল্পের সংগ্রহ</h2><p id="storyCount">৩টি নমুনা গল্প</p></div>
  <p id="storyLoadMessage" class="hint" style="display:none"></p>
- <div class="searchbar"><input id="storySearch" type="search" placeholder="🔎 গল্পের নাম, বিভাগ বা বিষয় লিখে খুঁজুন…" aria-label="গল্প খুঁজুন"></div>
+ <div class="searchbar"><input id="storySearch" type="search" placeholder="🔎 গল্পের নাম, বিভাগ বা বিষয় লিখে খুঁজুন…" aria-label="গল্প খুঁজুন"><select id="categoryFilter" aria-label="বিভাগ বেছে নিন"><option value="">সব বিভাগ</option><option>ভূতের গল্প</option><option>জিনের গল্প</option><option>গ্রামের রহস্য</option><option>অতিপ্রাকৃত কল্পকাহিনি</option></select></div>
  <div class="grid" id="storyGrid"></div>
  <p class="hint" id="noResults" style="display:none">দুঃখিত, এই নামে কোনো গল্প পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</p>
- <article class="reader" id="reader" aria-live="polite"><div class="meta" id="readerMeta"></div><h2 id="readerTitle"></h2><div id="readerText"></div><div class="readerActions"><button class="btn" id="shareStory">🔗 গল্পের লিংক কপি করুন</button><button class="btn alt" id="closeReader">গল্প বন্ধ করুন</button></div><p class="hint" id="shareMessage" aria-live="polite"></p></article>
+ <article class="reader" id="reader" aria-live="polite"><div class="meta" id="readerMeta"></div><h2 id="readerTitle"></h2><div id="readerText"></div><div class="readerActions"><button class="btn alt" id="prevStory">← আগের গল্প</button><button class="btn alt" id="nextStory">পরের গল্প →</button><button class="btn alt" id="bookmarkStory">☆ পছন্দে রাখুন</button><button class="btn" id="shareStory">🔗 গল্পের লিংক কপি করুন</button><button class="btn alt" id="closeReader">গল্প বন্ধ করুন</button></div><p class="hint" id="shareMessage" aria-live="polite"></p></article>
 </section>
 <section class="panel" id="story-types">
  <h2>বাংলা রহস্য ও ভৌতিক গল্পের সংগ্রহ</h2>
@@ -157,8 +156,8 @@ const starter=[
 ];
 let cloudStories=[];
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function allStories(){return [...cloudStories,...starter]}
-const SITE_URL='https://imaginative-squirrel-3fbfd1.netlify.app';
+function allStories(){return cloudStories.length?cloudStories:starter}
+const SITE_URL=location.origin;
 function storyUrl(id){return '/story/'+encodeURIComponent(String(id));}
 function currentStoryIdFromUrl(){
  const path=location.pathname.match(/^\/story\/([^/]+)\/?$/);
@@ -191,25 +190,54 @@ function resetHomeSEO(){
 function render(){
  const all=allStories();
  const term=(document.getElementById("storySearch")?.value||"").trim().toLocaleLowerCase("bn");
- const stories=all.filter(s=>
-  !term || [s.title,s.category,s.summary].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))
- );
- document.getElementById("storyCount").textContent=term
+ const category=document.getElementById("categoryFilter")?.value||"";
+ const stories=all.filter(s=>(!category||s.category===category)&&(!term||[s.title,s.category,s.summary].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))));
+ document.getElementById("storyCount").textContent=(term||category)
   ? stories.length+"টি গল্প পাওয়া গেছে (মোট "+all.length+"টি)"
   : all.length+"টি গল্প";
- document.getElementById("storyGrid").innerHTML=stories.map(s=>`<article class="storycard">${s.imageUrl?`<img class="cover" src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের কভার")}" loading="lazy">`:`<div class="art" aria-hidden="true">${s.category?.includes("জিন")?"🕯️":s.category?.includes("গ্রাম")?"🌾":"🌘"}</div>`}<div class="storybody"><div class="category">${esc(s.category||"রহস্য")}</div><h3>${esc(s.title)}</h3><p>${esc(s.summary||"")}</p>${s.audioUrl?`<span class="audio-badge">♫ অডিও শুনুন</span>`:""}<a class="btn read" href="${storyUrl(s.id)}" data-story-id="${esc(s.id)}">গল্প পড়ুন →</a></div></article>`).join("");
+ document.getElementById("storyGrid").innerHTML=stories.map(s=>`<article class="storycard">${s.imageUrl?`<img class="cover" src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের কভার")}" loading="lazy">`:`<div class="art" aria-hidden="true">${s.category?.includes("জিন")?"🕯️":s.category?.includes("গ্রাম")?"🌾":"🌘"}</div>`}<div class="storybody"><div class="category">${esc(s.category||"রহস্য")}</div><h3>${esc(s.title)}</h3><p>${esc(s.summary||"")}</p>${(s.audioUrl||Object.keys(s.audioTracks||{}).length)?`<span class="audio-badge">♫ অডিও শুনুন</span>`:""}<a class="btn read" href="${storyUrl(s.id)}" data-story-id="${esc(s.id)}">গল্প পড়ুন →</a></div></article>`).join("");
  document.getElementById("noResults").style.display=stories.length?"none":"block";
  document.querySelectorAll(".read").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openStory(link.dataset.storyId,true);}));
 }
 document.getElementById("storySearch").addEventListener("input",render);
+document.getElementById("categoryFilter").addEventListener("change",render);
 
-// Translate the currently open page/story through Google Translate.
-// This does not require an API key and leaves the original Bengali content unchanged.
-document.getElementById("translateSiteBtn").addEventListener("click",()=>{
- const language=document.getElementById("siteLanguage").value||"en";
- const target="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(location.href);
- window.open(target,"_blank","noopener,noreferrer");
+// Translate the current page/story when the reader changes the language.
+// Uses Google's free page-translation view; the original Bengali story remains unchanged.
+document.getElementById("siteLanguage").addEventListener("change",(event)=>{
+ const language=event.target.value||"bn";
+ const canonical=document.querySelector('link[rel="canonical"]');
+ const originalUrl=canonical&&canonical.href?canonical.href:location.href;
+ if(language==="bn"){
+  location.href=originalUrl;
+  return;
+ }
+ const target="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(originalUrl);
+ location.href=target;
 });
+const AUDIO_LANGS={bn:"বাংলা",en:"English",hi:"हिन्दी",ar:"العربية",ur:"اردو",es:"Español",fr:"Français",de:"Deutsch"};
+function renderAudioPlayer(story){
+ const audios={...(story.audioTracks||{})};
+ if(story.audioUrl&&!audios.bn)audios.bn=story.audioUrl;
+ const audioEntries=Object.entries(audios).filter(([k,v])=>AUDIO_LANGS[k]&&typeof v==="string"&&v);
+ if(!audioEntries.length)return "";
+ const subtitles=Object.entries(story.subtitleTracks||{}).filter(([k,v])=>AUDIO_LANGS[k]&&typeof v==="string"&&v);
+ const audioOptions=audioEntries.map(([k])=>`<option value="${esc(k)}">${esc(AUDIO_LANGS[k])}</option>`).join("");
+ const subtitleOptions=subtitles.map(([k])=>`<option value="${esc(k)}">${esc(AUDIO_LANGS[k])}</option>`).join("");
+ return `<section class="audio-player" aria-label="গল্পের অডিও প্লেয়ার"><div class="audio-heading"><span aria-hidden="true">♫</span><div>গল্পটি শুনুন<span class="audio-subtitle">অডিওর ভাষা বেছে নিয়ে শুনুন</span></div></div><label class="audio-subtitle" for="audioLanguageSelect">অডিওর ভাষা</label><select id="audioLanguageSelect">${audioOptions}</select><audio id="storyAudio" controls preload="metadata" playsinline></audio><label class="audio-subtitle" for="audioSpeedSelect">শোনার গতি</label><select id="audioSpeedSelect"><option value="0.75">০.৭৫×</option><option value="1" selected>১× স্বাভাবিক</option><option value="1.25">১.২৫×</option><option value="1.5">১.৫×</option><option value="2">২×</option></select><label class="audio-subtitle" for="subtitleLanguageSelect">সাবটাইটেলের ভাষা</label><select id="subtitleLanguageSelect"><option value="">সাবটাইটেল বন্ধ</option>${subtitleOptions}</select><div id="audioSubtitleText" class="audio-caption" aria-live="polite">${subtitles.length?"সাবটাইটেল দেখতে ভাষা নির্বাচন করুন।":"এই গল্পে এখনো সাবটাইটেল যোগ করা হয়নি।"}</div></section>`;
+}
+function setupAudioPlayer(story){
+ const audio=document.getElementById("storyAudio"),audioSelect=document.getElementById("audioLanguageSelect"),subtitleSelect=document.getElementById("subtitleLanguageSelect"),caption=document.getElementById("audioSubtitleText"),speedSelect=document.getElementById("audioSpeedSelect");
+ if(!audio||!audioSelect||!subtitleSelect||!caption)return;
+ const audios={...(story.audioTracks||{})};if(story.audioUrl&&!audios.bn)audios.bn=story.audioUrl;
+ const subtitles=story.subtitleTracks||{};
+ const setAudio=()=>{const url=audios[audioSelect.value];if(!url)return;const wasPlaying=!audio.paused,position=audio.currentTime||0;audio.src=url;audio.load();audio.addEventListener("loadedmetadata",()=>{try{audio.currentTime=position;}catch(e){}if(wasPlaying)audio.play().catch(()=>{});},{once:true});};
+ let cues=[];
+ const parseTime=value=>{const p=value.trim().replace(",",".").split(":");return p.length===3?Number(p[0])*3600+Number(p[1])*60+Number(p[2]):p.length===2?Number(p[0])*60+Number(p[1]):0;};
+ const loadSubtitles=async()=>{cues=[];caption.textContent="";const url=subtitles[subtitleSelect.value];if(!url){caption.textContent="সাবটাইটেল বন্ধ আছে।";return;}caption.textContent="সাবটাইটেল লোড হচ্ছে…";try{const response=await fetch(url);if(!response.ok)throw new Error("subtitle fetch failed");const vtt=(await response.text()).replace(/^\uFEFF/,"");const blocks=vtt.split(/\n\s*\n/);for(const block of blocks){const lines=block.split(/\r?\n/);const i=lines.findIndex(line=>line.includes("-->"));if(i<0)continue;const times=lines[i].split("-->");if(times.length!==2)continue;cues.push({start:parseTime(times[0]),end:parseTime(times[1].trim().split(/\s+/)[0]),text:lines.slice(i+1).join("\n").trim()});}caption.textContent=cues.length?"অডিও চালালে সাবটাইটেল এখানে দেখা যাবে।":"এই সাবটাইটেল ফাইলে পড়ার মতো লেখা পাওয়া যায়নি।";}catch(e){caption.textContent="সাবটাইটেল লোড করা যায়নি। পরে আবার চেষ্টা করুন।";}};
+ audioSelect.addEventListener("change",setAudio);subtitleSelect.addEventListener("change",loadSubtitles);if(speedSelect)speedSelect.addEventListener("change",()=>{audio.playbackRate=Number(speedSelect.value)||1;});audio.addEventListener("timeupdate",()=>{const cue=cues.find(x=>audio.currentTime>=x.start&&audio.currentTime<=x.end);caption.textContent=cue?cue.text:(subtitleSelect.value?"":"সাবটাইটেল বন্ধ আছে।");});
+ setAudio();if(subtitleSelect.value)loadSubtitles();
+}
 let currentStory=null;
 function openStory(storyId,updateUrl=false){
  const s=allStories().find(item=>String(item.id)===String(storyId)); if(!s)return;
@@ -218,8 +246,10 @@ function openStory(storyId,updateUrl=false){
  document.getElementById("readerMeta").textContent=(s.category||"রহস্য")+" • কল্পকাহিনি";
  document.getElementById("readerTitle").textContent=s.title||"";
  const body=s.content||s.text||"";
- document.getElementById("readerText").innerHTML=(s.imageUrl?`<div class="readerMedia"><img src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের ছবি")}"></div>`:"")+(s.audioUrl?`<section class="audio-player" aria-label="গল্পের অডিও প্লেয়ার"><div class="audio-heading"><span aria-hidden="true">♫</span><div>গল্পটি শুনুন<span class="audio-subtitle">অডিও চালাতে প্লে বাটনে চাপ দিন</span></div></div><audio controls preload="metadata" playsinline src="${esc(s.audioUrl)}">আপনার ব্রাউজার অডিও চালাতে পারছে না।</audio></section>`:"")+body.split(/\n\s*\n/).map(p=>"<p>"+esc(p)+"</p>").join("");
+ document.getElementById("readerText").innerHTML=(s.imageUrl?`<div class="readerMedia"><img src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের ছবি")}"></div>`:"")+renderAudioPlayer(s)+body.split(/\n\s*\n/).map(p=>"<p>"+esc(p)+"</p>").join("");
+ setupAudioPlayer(s);
  document.getElementById("shareMessage").textContent="";
+ updateBookmarkButton();
  if(updateUrl){history.pushState({story:s.id},"",storyUrl(s.id));}
  const r=document.getElementById("reader");r.style.display="block";r.scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -228,6 +258,12 @@ function closeStory(updateUrl=true){
  if(updateUrl){history.pushState({},"", "/");resetHomeSEO();}
 }
 document.getElementById("closeReader").onclick=()=>closeStory(true);
+document.getElementById("prevStory").onclick=()=>moveStory(-1);
+document.getElementById("nextStory").onclick=()=>moveStory(1);
+function moveStory(direction){const list=allStories(),index=list.findIndex(item=>String(item.id)===String(currentStory?.id));const next=list[index+direction];if(next)openStory(next.id,true);}
+function savedStoryIds(){try{return JSON.parse(localStorage.getItem("rohossorat-saved-stories")||"[]");}catch(e){return [];}}
+function updateBookmarkButton(){const button=document.getElementById("bookmarkStory");if(!button||!currentStory)return;button.textContent=savedStoryIds().includes(String(currentStory.id))?"★ পছন্দের তালিকায় আছে":"☆ পছন্দে রাখুন";}
+document.getElementById("bookmarkStory").onclick=()=>{if(!currentStory)return;const ids=savedStoryIds(),id=String(currentStory.id),next=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];localStorage.setItem("rohossorat-saved-stories",JSON.stringify(next));updateBookmarkButton();};
 document.getElementById("shareStory").onclick=async()=>{
  if(!currentStory)return;
  const link=SITE_URL+storyUrl(currentStory.id);
@@ -263,6 +299,9 @@ async function loadPublishedStories(){
 }
 
 
+const themeToggle=document.getElementById("themeToggle");
+function applyTheme(){const light=localStorage.getItem("rohossorat-theme")==="light";document.documentElement.classList.toggle("light",light);if(themeToggle)themeToggle.textContent=light?"🌙 ডার্ক মোড":"☀️ লাইট মোড";}
+applyTheme();if(themeToggle)themeToggle.addEventListener("click",()=>{localStorage.setItem("rohossorat-theme",document.documentElement.classList.contains("light")?"dark":"light");applyTheme();});
 render();
 loadPublishedStories();
 </script>
