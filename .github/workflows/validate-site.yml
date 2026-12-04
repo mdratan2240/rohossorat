@@ -48,7 +48,7 @@ jobs:
               parser.feed(Path(filename).read_text(encoding="utf-8"))
               if not parser.parts:
                   raise SystemExit(f"No module script found in {filename}")
-              Path(f"/tmp/{filename}.mjs").write_text("\\n".join(parser.parts), encoding="utf-8")
+              Path(f"/tmp/{filename}.mjs").write_text("\n".join(parser.parts), encoding="utf-8")
           PY
           node --check /tmp/index.html.mjs
           node --check /tmp/admin.html.mjs
