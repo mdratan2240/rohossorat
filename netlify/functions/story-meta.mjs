@@ -82,6 +82,21 @@ export default async (request) => {
         '<meta name="twitter:image" content="' + escapeHtml(image) + '">');
     }
 
+    const articleData = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description,
+      inLanguage: "bn-BD",
+      mainEntityOfPage: canonical,
+      image: image && /^https:\/\//i.test(image) ? [image] : undefined,
+      datePublished: document.createTime,
+      dateModified: document.updateTime,
+      publisher: { "@type": "Organization", name: "রহস্যরাত", url: SITE_URL }
+    };
+    const jsonLd = JSON.stringify(articleData).replace(/</g, "\\u003c");
+    html = html.replace("</head>", '<script id="story-jsonld" type="application/ld+json">' + jsonLd + "</script>\\n</head>");
+
     return new Response(html, {
       status: 200,
       headers: {
