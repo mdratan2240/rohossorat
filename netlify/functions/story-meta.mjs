@@ -95,7 +95,7 @@ export default async (request) => {
       publisher: { "@type": "Organization", name: "রহস্যরাত", url: SITE_URL }
     };
     const jsonLd = JSON.stringify(articleData).replace(/</g, "\\u003c");
-    html = html.replace("</head>", '<script id="story-jsonld" type="application/ld+json">' + jsonLd + "</script>\\n</head>");
+    html = html.replace("</head>", '<script id="story-jsonld" type="application/ld+json">' + jsonLd + "</script>\n</head>");
 
     return new Response(html, {
       status: 200,
