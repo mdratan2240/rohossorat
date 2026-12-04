@@ -1,8 +1,8 @@
 // Dynamic XML sitemap for published Firestore stories.
 // The Firebase web API key is read from Netlify's FIREBASE_API_KEY variable.
 // Firestore Security Rules remain the access-control boundary.
-export default async () => {
-  const siteUrl = "https://imaginative-squirrel-3fbfd1.netlify.app";
+export default async (request) => {
+  const siteUrl = request?.url ? new URL(request.url).origin : "https://imaginative-squirrel-3fbfd1.netlify.app";
   const apiKey = process.env.FIREBASE_API_KEY;
 
   if (!apiKey) {
