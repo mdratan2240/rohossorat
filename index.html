@@ -192,7 +192,7 @@ function render(){
  const term=(document.getElementById("storySearch")?.value||"").trim().toLocaleLowerCase("bn");
  const category=document.getElementById("categoryFilter")?.value||"";
  const stories=all.filter(s=>(!category||s.category===category)&&(!term||[s.title,s.category,s.summary].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))));
- document.getElementById("storyCount").textContent=term
+ document.getElementById("storyCount").textContent=(term||category)
   ? stories.length+"টি গল্প পাওয়া গেছে (মোট "+all.length+"টি)"
   : all.length+"টি গল্প";
  document.getElementById("storyGrid").innerHTML=stories.map(s=>`<article class="storycard">${s.imageUrl?`<img class="cover" src="${esc(s.imageUrl)}" alt="${esc(s.title||"গল্পের কভার")}" loading="lazy">`:`<div class="art" aria-hidden="true">${s.category?.includes("জিন")?"🕯️":s.category?.includes("গ্রাম")?"🌾":"🌘"}</div>`}<div class="storybody"><div class="category">${esc(s.category||"রহস্য")}</div><h3>${esc(s.title)}</h3><p>${esc(s.summary||"")}</p>${(s.audioUrl||Object.keys(s.audioTracks||{}).length)?`<span class="audio-badge">♫ অডিও শুনুন</span>`:""}<a class="btn read" href="${storyUrl(s.id)}" data-story-id="${esc(s.id)}">গল্প পড়ুন →</a></div></article>`).join("");
