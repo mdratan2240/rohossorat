@@ -1,6 +1,4 @@
 // Serve the normal story app shell with story-specific SEO metadata for crawlers and social previews.
-const SITE_URL = "https://imaginative-squirrel-3fbfd1.netlify.app";
-
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -13,6 +11,7 @@ function setTag(html, pattern, tag) {
 
 export default async (request) => {
   const requestUrl = new URL(request.url);
+  const siteUrl = requestUrl.origin;
   const id = requestUrl.searchParams.get("id") || "";
   if (!/^[A-Za-z0-9_-]{1,150}$/.test(id)) {
     return new Response("Story not found.", { status: 404 });
@@ -28,7 +27,7 @@ export default async (request) => {
 
   try {
     const [shellResponse, storyResponse] = await Promise.all([
-      fetch(SITE_URL + "/index.html"),
+      fetch(siteUrl + "/index.html"),
       fetch("https://firestore.googleapis.com/v1/projects/rohossorat/databases/(default)/documents/stories/" +
         encodeURIComponent(id) + "?key=" + encodeURIComponent(apiKey))
     ]);
@@ -56,7 +55,7 @@ export default async (request) => {
     const title = fields.title?.stringValue || "বাংলা রহস্যের গল্প";
     const description = (fields.summary?.stringValue ||
       "রহস্যরাতে পড়ুন বাংলা ভূত, জিন ও রহস্যের গল্প।").replace(/\s+/g, " ").slice(0, 155);
-    const canonical = SITE_URL + "/story/" + encodeURIComponent(id);
+    const canonical = siteUrl + "/story/" + encodeURIComponent(id);
     const image = fields.imageUrl?.stringValue || "";
     let html = await shellResponse.text();
 
@@ -95,7 +94,7 @@ export default async (request) => {
       image: image && /^https:\/\//i.test(image) ? [image] : undefined,
       datePublished: document.createTime,
       dateModified: document.updateTime,
-      publisher: { "@type": "Organization", name: "রহস্যরাত", url: SITE_URL }
+      publisher: { "@type": "Organization", name: "রহস্যরাত", url: siteUrl }
     };
     const jsonLd = JSON.stringify(articleData).replace(/</g, "\\u003c");
     html = html.replace("</head>", '<script id="story-jsonld" type="application/ld+json">' + jsonLd + "</script>\n</head>");
