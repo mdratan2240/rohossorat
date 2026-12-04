@@ -35,10 +35,13 @@ export default async (request) => {
 
     if (!shellResponse.ok) throw new Error("Unable to load website shell.");
     if (!storyResponse.ok) {
-      return new Response("Story not found.", {
-        status: 404,
-        headers: { "content-type": "text/plain; charset=utf-8" }
-      });
+      return new Response(
+        storyResponse.status === 404 ? "Story not found." : "Unable to verify story access from Firestore.",
+        {
+          status: storyResponse.status === 404 ? 404 : 502,
+          headers: { "content-type": "text/plain; charset=utf-8" }
+        }
+      );
     }
 
     const document = await storyResponse.json();
