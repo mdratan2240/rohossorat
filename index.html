@@ -156,7 +156,7 @@ const starter=[
 ];
 let cloudStories=[];
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function allStories(){return [...cloudStories,...starter]}
+function allStories(){return cloudStories.length?cloudStories:starter}
 const SITE_URL='https://imaginative-squirrel-3fbfd1.netlify.app';
 function storyUrl(id){return '/story/'+encodeURIComponent(String(id));}
 function currentStoryIdFromUrl(){
