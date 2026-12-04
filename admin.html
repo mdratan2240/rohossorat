@@ -26,7 +26,7 @@ $("resetBtn").onclick=async()=>{const email=$("adminEmail").value.trim();if(!ema
 onAuthStateChanged(auth,user=>{if(user&&user.uid===ADMIN_UID){$("loginBox").style.display="none";$("adminBox").style.display="block";$("publishMessage").textContent="লগইন সফল। এখন গল্প প্রকাশ করতে পারবেন।";}else{if(user)signOut(auth);$("loginBox").style.display="block";$("adminBox").style.display="none";}});
 $("logoutBtn").onclick=()=>signOut(auth);
 $("coverFile").addEventListener("change",()=>{const f=$("coverFile").files[0],p=$("coverPreview");if(!f){p.style.display="none";return;}if(!f.type.startsWith("image/")||f.size>5*1024*1024){$("mediaStatus").textContent="ছবিটি সঠিক ফরম্যাটের নয় অথবা ৫ MB-এর বেশি।";$("coverFile").value="";p.style.display="none";return;}p.src=URL.createObjectURL(f);p.style.display="block";});
-async function uploadMedia(file,folder){if(!file)return "";const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=folder+"/"+auth.currentUser.uid+"/"+Date.now()+"-"+safe;const target=ref(storage,path);const contentType=file.type||(file.name.toLowerCase().endsWith(".vtt")?"text/vtt":"application/octet-stream");await uploadBytes(target,file,{contentType});return await getDownloadURL(target);}
+async function uploadMedia(file,folder){if(!file)return "";const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=folder+"/"+auth.currentUser.uid+"/"+Date.now()+"-"+safe;const target=ref(storage,path);const ext=(file.name.split(".").pop()||"").toLowerCase();const guessed={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",ogg:"audio/ogg",wav:"audio/wav",webm:"audio/webm",vtt:"text/vtt"}[ext]||"application/octet-stream";const contentType=file.type||guessed;await uploadBytes(target,file,{contentType});return await getDownloadURL(target);}
 $("publishBtn").onclick=async()=>{
  const title=$("title").value.trim(),category=$("category").value,summary=$("summary").value.trim(),content=$("storyText").value.trim(),imageInput=$("imageUrl").value.trim(),audioInput=$("audioUrl").value.trim(),imageFile=$("coverFile").files[0],msg=$("publishMessage"),user=auth.currentUser;
  const audioFiles={bn:$("audioFile").files[0],en:$("audioFileEN").files[0],hi:$("audioFileHI").files[0],ar:$("audioFileAR").files[0],ur:$("audioFileUR").files[0],es:$("audioFileES").files[0],fr:$("audioFileFR").files[0],de:$("audioFileDE").files[0]};
@@ -36,7 +36,7 @@ $("publishBtn").onclick=async()=>{
  if(imageFile&&imageInput){msg.textContent="ছবি ফাইল অথবা ছবির URL—একটি বেছে নিন।";return;}
  if(audioFiles.bn&&audioInput){msg.textContent="বাংলা অডিও ফাইল অথবা অডিও URL—একটি বেছে নিন।";return;}
  if(imageFile&&imageFile.size>5*1024*1024){msg.textContent="ছবির আকার ৫ MB-এর বেশি।";return;}
- for(const [lang,file] of Object.entries(audioFiles)){if(file&&(!file.type.startsWith("audio/")||file.size>20*1024*1024)){msg.textContent="অডিও ফাইলের ফরম্যাট ভুল অথবা ২০ MB-এর বেশি।";return;}}
+ for(const [lang,file] of Object.entries(audioFiles)){if(file&&(!/\.(mp3|m4a|aac|ogg|wav|webm)$/i.test(file.name)||file.size>20*1024*1024)){msg.textContent="অডিও ফাইলের ফরম্যাট ভুল অথবা ২০ MB-এর বেশি।";return;}}
  for(const [lang,file] of Object.entries(subtitleFiles)){if(file&&(!file.name.toLowerCase().endsWith(".vtt")||file.size>2*1024*1024)){msg.textContent="সাবটাইটেল অবশ্যই .vtt ফাইল হতে হবে এবং ২ MB-এর কম হতে হবে।";return;}}
  $("publishBtn").disabled=true;msg.textContent="গল্প, অডিও ও সাবটাইটেল আপলোড হচ্ছে…";
  try{
