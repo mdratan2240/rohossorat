@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+<title id="t">রাতের পুরোনো বাড়ি</title><desc id="d">চাঁদের আলোয় বাঁশঝাড়ের পাশে পুরোনো বাড়ি, পুকুর ও অন্ধকার ছায়া।</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#080b1d"/><stop offset="1" stop-color="#30203e"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#26364c"/><stop offset="1" stop-color="#080e1b"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#77645e"/><stop offset="1" stop-color="#302b35"/></linearGradient>
+ <radialGradient id="moon"><stop stop-color="#fff5d8"/><stop offset="1" stop-color="#c8c8dd"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="15"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="940" cy="115" r="64" fill="#f6edcf" opacity=".25" filter="url(#glow)"/><circle cx="940" cy="115" r="48" fill="url(#moon)"/>
+<path d="M0 360 Q220 260 430 345 T850 320 T1200 330 V675 H0Z" fill="#111526"/>
+<g fill="#080d17"><path d="M0 0h90v675H0zM60 0h15v675H60zM150 0h10v675h-10zM1060 0h18v675h-18zM1120 0h12v675h-12zM1170 0h30v675h-30z"/></g>
+<g stroke="#111b24" stroke-width="10" fill="none"><path d="M80 0Q30 160 110 330M145 0Q210 130 135 300M1100 0q-70 150-10 320M1150 0q70 160 0 340"/></g>
+<path d="M220 380L350 250 780 250 900 380V545H220Z" fill="url(#wall)" stroke="#171723" stroke-width="12"/>
+<path d="M185 385L350 225 795 225 940 385Z" fill="#171827" stroke="#080b14" stroke-width="16"/>
+<path d="M430 300h120v130H430z" fill="#f3a44b" opacity=".88"/><path d="M420 290h140v150H420z" fill="none" stroke="#16141b" stroke-width="14"/><path d="M490 292v145M423 360h135" stroke="#241a20" stroke-width="9"/>
+<path d="M660 360h90v185h-90z" fill="#090c16"/><path d="M704 365q-24 12-18 45l-10 60h57l-12-60q7-34-17-45" fill="#02040b"/>
+<path d="M0 535Q280 495 510 555T1200 530V675H0Z" fill="url(#water)"/>
+<path d="M0 575Q200 550 430 590T900 580T1200 590" stroke="#7a8197" stroke-width="3" opacity=".3" fill="none"/>
+<path d="M0 610Q220 590 420 625T820 610T1200 620" stroke="#8b92a5" stroke-width="2" opacity=".22" fill="none"/>
+<ellipse cx="270" cy="565" rx="170" ry="34" fill="#050911" stroke="#34313d" stroke-width="12"/>
+<path d="M130 560h280M160 550v-70h18v70M365 550v-70h18v70" stroke="#171b25" stroke-width="16"/>
+<path d="M169 0q-30 180 15 340M205 0q-40 190 5 330M1010 0q35 180-10 340M1080 0q45 180-5 330" stroke="#263b31" stroke-width="8" fill="none"/>
+<g fill="#101b19"><path d="M40 110l-70-40 75 8-60-65 85 55 10-90 10 95 80-45-65 60 70 15-80 5-30 90-12-92zM1110 180l-70-40 70 8-45-65 65 55 15-90 8 95 80-45-65 60 70 15-80 5-30 90-12-92z"/></g>
+<rect width="1200" height="675" fill="#070914" opacity=".12"/>
+</svg>
