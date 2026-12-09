@@ -37,14 +37,14 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}nav a,.pill{background:v
 .note{border:1px solid #5d4a6c;background:#21172a;color:#e8d8f5;border-radius:12px;padding:12px 14px;font-size:13px;margin:15px 0 22px}
 .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:28px 0 14px}.sectionhead h2{margin:0;font-size:24px}.sectionhead p{margin:0;color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.storycard{background:linear-gradient(150deg,#1b1a29,#11111b);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.storycard{background:linear-gradient(150deg,#1b1a29,#11111b);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.story-filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}.story-filters select{min-width:220px;max-width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.searchbar input{width:100%;background:#0f0f18;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
 .storycard .cover{width:100%;height:170px;object-fit:cover;display:block}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}.audio-player{margin:16px 0 20px;padding:16px;background:linear-gradient(135deg,#241832,#151521);border:1px solid #59416d;border-radius:14px}.audio-player .audio-heading{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-weight:800;color:#eadbff}.audio-player .audio-subtitle{display:block;color:var(--muted);font-size:12px;margin-top:2px}.audio-player audio{display:block;width:100%;min-height:44px;margin-top:10px}.audio-speed-label{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:13px}.audio-speed{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px;font:inherit}.audio-badge{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 9px;border:1px solid #59416d;border-radius:20px;color:#eadbff;font-size:12px}.readerMedia img{display:block;max-width:100%;max-height:460px;border-radius:12px;margin:12px 0}
 .art{height:130px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 120%,#684079,#21152d 50%,#12121d);border-bottom:1px solid var(--line)}
 .storybody{padding:16px;display:flex;flex-direction:column;flex:1}.category{color:var(--gold);font-size:12px;font-weight:750}.storybody h3{margin:5px 0;font-size:20px;line-height:1.4}.storybody p{margin:6px 0 14px;color:var(--muted);font-size:14px}.storybody .btn{margin-top:auto;align-self:flex-start}
 .reader{margin-top:24px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:none}.reader h2{line-height:1.4}.reader p{white-space:pre-line}.reader .meta{color:var(--muted);font-size:13px}.readerActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .panel{margin:28px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.panel h2{margin-top:0}.panel p,.panel li{color:var(--muted)}.panel textarea,.panel input,.panel select{width:100%;background:#0f0f18;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:10px 0}.field label{display:block;margin-bottom:5px;font-size:14px;color:var(--muted)}.full{grid-column:1/-1}.hint{font-size:13px;color:var(--muted)}
 footer{margin-top:35px;border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:13px}
-@media(max-width:600px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.brand{font-size:23px}.panel{padding:15px}}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.brand{font-size:23px}.panel{padding:15px}.wrap{width:min(100% - 20px,1040px)}.reader{padding:14px}.storycard .cover{height:190px}.story-filters select{width:100%;min-width:0}.language-tools{align-items:stretch}.language-tools select,.language-tools button{width:100%}}
 </style>
 <script type="application/ld+json">
 {
@@ -115,7 +115,7 @@ footer{margin-top:35px;border-top:1px solid var(--line);padding:22px 0 35px;colo
 <section id="stories">
  <div class="sectionhead"><h2>📚 গল্পের সংগ্রহ</h2><p id="storyCount">৩টি নমুনা গল্প</p></div>
  <p id="storyLoadMessage" class="hint" style="display:none"></p>
- <div class="searchbar"><input id="storySearch" type="search" placeholder="🔎 গল্পের নাম, বিভাগ বা বিষয় লিখে খুঁজুন…" aria-label="গল্প খুঁজুন"></div>
+ <div class="story-filters"><div class="searchbar" style="flex:1;min-width:min(100%,240px)"><input id="storySearch" type="search" placeholder="🔎 গল্পের নাম, বিভাগ বা বিষয় লিখে খুঁজুন…" aria-label="গল্প খুঁজুন"></div><select id="categoryFilter" aria-label="বিভাগ অনুযায়ী গল্প দেখুন"><option value="">সব বিভাগের গল্প</option></select></div>
  <div class="grid" id="storyGrid"></div>
  <p class="hint" id="noResults" style="display:none">দুঃখিত, এই নামে কোনো গল্প পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</p>
  <article class="reader" id="reader" aria-live="polite"><div class="meta" id="readerMeta"></div><h2 id="readerTitle"></h2><div id="readerText"></div><div class="readerActions"><button class="btn" id="shareStory">🔗 গল্পের লিংক কপি করুন</button><button class="btn alt" id="closeReader">গল্প বন্ধ করুন</button></div><p class="hint" id="shareMessage" aria-live="polite"></p></article>
@@ -230,9 +230,11 @@ function resetHomeSEO(){
 function render(){
  const all=allStories();
  const term=(document.getElementById("storySearch")?.value||"").trim().toLocaleLowerCase("bn");
- const stories=all.filter(s=>
-  !term || [s.title,s.category,s.summary].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))
- );
+ const category=document.getElementById("categoryFilter")?.value||"";
+ const select=document.getElementById("categoryFilter");
+ if(select){const selected=select.value;const categories=[...new Set(all.map(s=>String(s.category||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"bn"));select.innerHTML='<option value="">সব বিভাগের গল্প</option>'+categories.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");select.value=categories.includes(selected)?selected:"";}
+ const activeCategory=select?.value||category;
+ const stories=all.filter(s=>(!activeCategory||String(s.category||"")===activeCategory)&&(!term||[s.title,s.category,s.summary].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))));
  document.getElementById("storyCount").textContent=term
   ? stories.length+"টি গল্প পাওয়া গেছে (মোট "+all.length+"টি)"
   : all.length+"টি গল্প";
@@ -241,6 +243,7 @@ function render(){
  document.querySelectorAll(".read").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();openStory(link.dataset.storyId,true);}));
 }
 document.getElementById("storySearch").addEventListener("input",render);
+document.getElementById("categoryFilter").addEventListener("change",render);
 
 // Translate the currently open page/story through Google Translate.
 // This does not require an API key and leaves the original Bengali content unchanged.
