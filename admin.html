@@ -1,38 +1,96 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10101b"><title>অ্যাডমিন প্যানেল | রহস্যরাত</title>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10101b">
+<title>অ্যাডমিন প্যানেল | রহস্যরাত</title>
 <style>
-:root{--panel:#151521;--panel2:#1c1c2b;--text:#f4f1fa;--muted:#b5b0c6;--accent:#c9a7ff;--line:#343246}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#20152f 0,#0b0b12 55%);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif;line-height:1.7;padding:24px 14px}.wrap{width:min(760px,100%);margin:auto}.brand{font-size:26px;font-weight:850}.brand span{color:var(--accent)}.sub,.hint{color:var(--muted)}.panel{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.panel h1{font-size:24px;margin:0 0 8px}.panel p{color:var(--muted)}input,select,textarea{width:100%;background:#0f0f18;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}.field{margin:13px 0}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;background:var(--accent);color:#171020;font-weight:800;padding:11px 16px;text-decoration:none;cursor:pointer;font:inherit}.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.note{border:1px solid #5d4a6c;background:#21172a;color:#e8d8f5;border-radius:12px;padding:12px 14px;font-size:13px;margin:15px 0}.preview{max-width:100%;max-height:220px;border-radius:10px;display:none;margin-top:8px}.hint{font-size:13px}@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}}
-</style></head><body><main class="wrap"><div class="brand">🌒 রহস্য<span>রাত</span></div><p class="sub">শুধু অনুমোদিত অ্যাডমিনের জন্য</p>
-<section class="panel"><h1>🔐 অ্যাডমিন লগইন</h1><p>Firebase Authentication-এ থাকা অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
-<div id="loginBox"><div class="field"><label for="adminEmail">অ্যাডমিন ইমেইল</label><input id="adminEmail" type="email" autocomplete="username" placeholder="আপনার অ্যাডমিন ইমেইল"></div><div class="field"><label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="আপনার Firebase পাসওয়ার্ড"></div><div class="actions"><button class="btn" id="loginBtn">লগইন করুন</button><button class="btn alt" id="resetBtn">পাসওয়ার্ড ভুলে গেলে</button></div><p class="hint" id="loginMessage" aria-live="polite"></p></div>
-<div id="adminBox" style="display:none"><div class="note">অ্যাডমিন হিসেবে লগইন হয়েছে। এখানে প্রকাশ করলে গল্পটি সবার ওয়েবসাইটে দেখা যাবে।</div>
-<div class="grid"><div class="field"><label for="title">গল্পের শিরোনাম</label><input id="title" maxlength="100" placeholder="যেমন: বাঁশবাগানের শেষ আলো"></div><div class="field"><label for="category">বিভাগ</label><select id="category"><option>ভূতের গল্প</option><option>জিনের গল্প</option><option>গ্রামের রহস্য</option><option>অতিপ্রাকৃত কল্পকাহিনি</option></select></div>
-<div class="field full"><label for="summary">ছোট বিবরণ</label><input id="summary" maxlength="240" placeholder="গল্পটির আকর্ষণীয় ১–২ লাইনের পরিচিতি"></div>
-<div class="field full"><label for="storyText">সম্পূর্ণ গল্প</label><textarea id="storyText" rows="10" placeholder="এখানে গল্প লিখুন বা পেস্ট করুন…"></textarea></div>
-<div class="field full"><label for="coverFile">গল্পের কভার ছবি (ঐচ্ছিক)</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="coverPreview" class="preview" alt="কভার ছবির প্রিভিউ"><p class="hint">JPG, PNG বা WebP; সর্বোচ্চ ৫ MB। চাইলে নিচে আগে থেকে আপলোড করা ছবির URL দিতে পারেন।</p><input id="imageUrl" type="url" placeholder="কভার ছবির URL (ঐচ্ছিক)"></div>
-<div class="field full"><label for="audioFile">গল্পের অডিও (ঐচ্ছিক)</label><input id="audioFile" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/webm"><p class="hint">MP3, M4A, AAC, OGG, WAV বা WebM; সর্বোচ্চ ২০ MB। চাইলে অডিও URL দিতে পারেন।</p><input id="audioUrl" type="url" placeholder="অডিও ফাইলের URL (ঐচ্ছিক)"></div>
-</div><p class="hint" id="mediaStatus" aria-live="polite">ফাইল আপলোডের জন্য Firebase Storage সক্রিয় ও অনুমোদিত থাকতে হবে। সেটি না থাকলে URL ব্যবহার করা যাবে।</p>
-<div class="actions"><button class="btn" id="publishBtn">গল্প, ছবি ও অডিও প্রকাশ করুন</button><button class="btn alt" id="logoutBtn">লগআউট</button><a class="btn alt" href="/">মূল ওয়েবসাইট</a></div><p class="hint" id="publishMessage" aria-live="polite"></p></div></section></main>
+:root{--panel:#151521;--panel2:#1c1c2b;--text:#f4f1fa;--muted:#b5b0c6;--accent:#c9a7ff;--line:#343246}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#20152f 0,#0b0b12 55%);color:var(--text);font-family:system-ui,"Noto Sans Bengali",sans-serif;line-height:1.7;padding:24px 14px}
+.wrap{width:min(760px,100%);margin:auto}.brand{font-size:26px;font-weight:850}.brand span{color:var(--accent)}.sub,.hint{color:var(--muted)}
+.panel{margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.panel h1{font-size:24px;margin:0 0 8px}.panel p{color:var(--muted)}
+input,select,textarea{width:100%;background:#0f0f18;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;font:inherit}
+.field{margin:13px 0}.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.btn{border:0;border-radius:10px;background:var(--accent);color:#171020;font-weight:800;padding:11px 16px;cursor:pointer;font:inherit}.btn.alt{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}
+.note{border:1px solid #5d4a6c;background:#21172a;color:#e8d8f5;border-radius:12px;padding:12px 14px;font-size:13px;margin:15px 0}
+.preview{max-width:100%;max-height:220px;object-fit:contain;border-radius:10px;display:none;margin-top:8px}.hint{font-size:13px}.status{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin:14px 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">🌒 রহস্য<span>রাত</span></div><p class="sub">শুধু অনুমোদিত অ্যাডমিনের জন্য</p>
+<section class="panel">
+<h1>🔐 অ্যাডমিন লগইন</h1><p>Firebase Authentication-এ থাকা অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+<div id="loginBox">
+<div class="field"><label for="adminEmail">অ্যাডমিন ইমেইল</label><input id="adminEmail" type="email" autocomplete="username" placeholder="অ্যাডমিন ইমেইল"></div>
+<div class="field"><label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Firebase পাসওয়ার্ড"></div>
+<div class="actions"><button class="btn" id="loginBtn">লগইন করুন</button><button class="btn alt" id="resetBtn">পাসওয়ার্ড ভুলে গেলে</button></div>
+<p class="hint" id="loginMessage" aria-live="polite"></p>
+</div>
+<div id="adminBox" style="display:none">
+<div class="note">Firebase অ্যাডমিন লগইন হয়েছে। ছবি ও অডিও আপলোডের জন্য নিচে বিদ্যমান Supabase অ্যাকাউন্টেও লগইন করুন।</div>
+<div class="status">
+<strong>🗂️ ছবি ও অডিও আপলোড সংযোগ</strong>
+<p class="hint" id="supabaseStatus">Supabase-এ আলাদা লগইন প্রয়োজন।</p>
+<div id="supabaseLoginBox" class="grid">
+<div class="field"><label for="supabaseEmail">Supabase ইমেইল</label><input id="supabaseEmail" type="email" autocomplete="username" placeholder="Supabase অ্যাডমিন ইমেইল"></div>
+<div class="field"><label for="supabasePassword">Supabase পাসওয়ার্ড</label><input id="supabasePassword" type="password" autocomplete="current-password" placeholder="Supabase পাসওয়ার্ড"></div>
+<div class="field full"><button class="btn" id="supabaseLoginBtn" type="button">Supabase-এ লগইন</button></div>
+</div>
+<div id="supabaseLogoutBox" style="display:none"><button class="btn alt" id="supabaseLogoutBtn" type="button">Supabase লগআউট</button></div>
+</div>
+<div class="grid">
+<div class="field"><label for="title">গল্পের শিরোনাম</label><input id="title" maxlength="100" placeholder="গল্পের নাম"></div>
+<div class="field"><label for="category">বিভাগ</label><select id="category"><option>ভূতের গল্প</option><option>জিনের গল্প</option><option>গ্রামের রহস্য</option><option>অতিপ্রাকৃত কল্পকাহিনি</option></select></div>
+<div class="field full"><label for="summary">ছোট বিবরণ</label><input id="summary" maxlength="240" placeholder="১–২ লাইনের পরিচিতি"></div>
+<div class="field full"><label for="storyText">সম্পূর্ণ গল্প</label><textarea id="storyText" rows="10" placeholder="সম্পূর্ণ গল্প লিখুন বা পেস্ট করুন"></textarea></div>
+<div class="field full"><label for="coverFile">গল্পের কভার ছবি (ঐচ্ছিক, সর্বোচ্চ ৫ MB)</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="coverPreview" class="preview" alt="কভার ছবির প্রিভিউ"><input id="imageUrl" type="url" placeholder="অথবা আগে থেকে আপলোড করা ছবির URL"></div>
+<div class="field full"><label for="audioFile">গল্পের অডিও (ঐচ্ছিক, সর্বোচ্চ ২০ MB)</label><input id="audioFile" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/webm"><p class="hint">MP3, M4A, AAC, OGG, WAV বা WebM। ফাইলটি বিদ্যমান Rohossorat-audio bucket-এ যাবে।</p><input id="audioUrl" type="url" placeholder="অথবা আগে থেকে আপলোড করা অডিওর সরাসরি URL"></div>
+</div>
+<p class="hint" id="mediaStatus">গল্পের পাতায় অডিও প্লেয়ার দেখাতে অডিও ফাইল বা সরাসরি অডিও URL দিতে হবে।</p>
+<div class="actions"><button class="btn" id="publishBtn">গল্প, ছবি ও অডিও প্রকাশ করুন</button><button class="btn alt" id="logoutBtn">লগআউট</button><a class="btn alt" href="/">মূল ওয়েবসাইট</a></div>
+<p class="hint" id="publishMessage" aria-live="polite"></p>
+</div>
+</section>
+</main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 const firebaseConfig={apiKey:"AIzaSyC_lZefztbEF4W9LDrci9YeFqslHPRyqFw",authDomain:"rohossorat.firebaseapp.com",projectId:"rohossorat",storageBucket:"rohossorat.firebasestorage.app",messagingSenderId:"382019332214",appId:"1:382019332214:web:34f1ef0a73cceb6e9b5757"};
-const ADMIN_UID="8zuu9g56tkfFpLb9bQazq0ioFzn1",app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
-const $=id=>document.getElementById(id),loginMessage=$("loginMessage");
-$("loginBtn").onclick=async()=>{const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password){loginMessage.textContent="ইমেইল ও পাসওয়ার্ড লিখুন।";return;}loginMessage.textContent="লগইন হচ্ছে…";try{await signInWithEmailAndPassword(auth,email,password);}catch(e){loginMessage.textContent="লগইন হয়নি: "+(e.code==="auth/invalid-credential"?"ইমেইল বা পাসওয়ার্ড ভুল।":"আবার চেষ্টা করুন। "+e.message);}};
-$("resetBtn").onclick=async()=>{const email=$("adminEmail").value.trim();if(!email){loginMessage.textContent="আগে ইমেইল লিখুন।";return;}try{await sendPasswordResetEmail(auth,email);loginMessage.textContent="পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে। Gmail-এর Inbox/Spam দেখুন।";}catch(e){loginMessage.textContent="রিসেট ইমেইল পাঠানো যায়নি: "+e.message;}};
-onAuthStateChanged(auth,user=>{if(user&&user.uid===ADMIN_UID){$("loginBox").style.display="none";$("adminBox").style.display="block";$("publishMessage").textContent="লগইন সফল। এখন গল্প প্রকাশ করতে পারবেন।";}else{if(user)signOut(auth);$("loginBox").style.display="block";$("adminBox").style.display="none";}});
+const ADMIN_UID="8zuu9g56tkfFpLb9bQazq0ioFzn1";
+const SUPABASE_URL="https://jvkchuuzbdkscnsohcol.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_IqGmwfCUb6L6E1Fkp7qS8g_QTAiOK3x";
+const SUPABASE_ADMIN_UID="24fee979-8496-4fd3-acfb-169ca2cef82b";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+$("loginBtn").onclick=async()=>{const email=$("adminEmail").value.trim(),password=$("adminPassword").value;if(!email||!password){$("loginMessage").textContent="ইমেইল ও পাসওয়ার্ড লিখুন।";return;} $("loginMessage").textContent="লগইন হচ্ছে…";try{await signInWithEmailAndPassword(auth,email,password);}catch(e){$("loginMessage").textContent="লগইন হয়নি: "+(e.code==="auth/invalid-credential"?"ইমেইল বা পাসওয়ার্ড ভুল।":e.message);}};
+$("resetBtn").onclick=async()=>{const email=$("adminEmail").value.trim();if(!email){$("loginMessage").textContent="আগে ইমেইল লিখুন।";return;}try{await sendPasswordResetEmail(auth,email);$("loginMessage").textContent="রিসেট ইমেইল পাঠানো হয়েছে। Inbox/Spam দেখুন।";}catch(e){$("loginMessage").textContent="রিসেট ইমেইল পাঠানো যায়নি: "+e.message;}};
+onAuthStateChanged(auth,user=>{if(user&&user.uid===ADMIN_UID){$("loginBox").style.display="none";$("adminBox").style.display="block";$("publishMessage").textContent="Firebase লগইন সফল।";}else{if(user)signOut(auth);$("loginBox").style.display="block";$("adminBox").style.display="none";}});
 $("logoutBtn").onclick=()=>signOut(auth);
-$("coverFile").addEventListener("change",()=>{const f=$("coverFile").files[0],p=$("coverPreview");if(!f){p.style.display="none";return;}if(!f.type.startsWith("image/")||f.size>5*1024*1024){$("mediaStatus").textContent="ছবিটি সঠিক ফরম্যাটের নয় অথবা ৫ MB-এর বেশি।";$("coverFile").value="";p.style.display="none";return;}p.src=URL.createObjectURL(f);p.style.display="block";});
-async function uploadMedia(file,folder){if(!file)return "";const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=folder+"/"+auth.currentUser.uid+"/"+Date.now()+"-"+safe;const target=ref(storage,path);await uploadBytes(target,file,{contentType:file.type});return await getDownloadURL(target);}
+function showSupabaseState(session){const ok=!!session&&session.user?.id===SUPABASE_ADMIN_UID;$("supabaseLoginBox").style.display=ok?"none":"grid";$("supabaseLogoutBox").style.display=ok?"block":"none";$("supabaseStatus").textContent=ok?"Supabase অ্যাডমিন সংযুক্ত—ছবি ও অডিও আপলোড করা যাবে।":"ছবি/অডিও ফাইল আপলোডের জন্য অনুমোদিত Supabase অ্যাকাউন্টে লগইন করুন।";}
+supabase.auth.getSession().then(({data})=>showSupabaseState(data.session));
+supabase.auth.onAuthStateChange((_event,session)=>showSupabaseState(session));
+$("supabaseLoginBtn").onclick=async()=>{const email=$("supabaseEmail").value.trim(),password=$("supabasePassword").value;if(!email||!password){$("supabaseStatus").textContent="Supabase ইমেইল ও পাসওয়ার্ড লিখুন।";return;}$("supabaseStatus").textContent="Supabase লগইন হচ্ছে…";const {data,error}=await supabase.auth.signInWithPassword({email,password});$("supabasePassword").value="";if(error){$("supabaseStatus").textContent="Supabase লগইন হয়নি: "+error.message;return;}if(data.user?.id!==SUPABASE_ADMIN_UID){await supabase.auth.signOut();$("supabaseStatus").textContent="এই অ্যাকাউন্টটি অনুমোদিত Supabase অ্যাডমিন নয়।";return;}showSupabaseState(data.session);};
+$("supabaseLogoutBtn").onclick=async()=>{await supabase.auth.signOut();};
+$("coverFile").addEventListener("change",()=>{const f=$("coverFile").files[0],p=$("coverPreview");if(!f){p.style.display="none";return;}if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){$("mediaStatus").textContent="JPG/PNG/WebP ছবি দিন; সর্বোচ্চ ৫ MB।";$("coverFile").value="";p.style.display="none";return;}p.src=URL.createObjectURL(f);p.style.display="block";});
+function safeName(name){return name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)||"media";}
+async function uploadSupabaseFile(bucket,file){const {data:{session}}=await supabase.auth.getSession();if(!session||session.user.id!==SUPABASE_ADMIN_UID)throw new Error("ফাইল আপলোডের জন্য অনুমোদিত Supabase অ্যাকাউন্টে লগইন করুন।");const path="stories/"+Date.now()+"_"+safeName(file.name);const {error}=await supabase.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});if(error)throw error;const {data}=supabase.storage.from(bucket).getPublicUrl(path);return {path,url:data.publicUrl};}
 $("publishBtn").onclick=async()=>{const title=$("title").value.trim(),category=$("category").value,summary=$("summary").value.trim(),content=$("storyText").value.trim(),imageInput=$("imageUrl").value.trim(),audioInput=$("audioUrl").value.trim(),imageFile=$("coverFile").files[0],audioFile=$("audioFile").files[0],msg=$("publishMessage"),user=auth.currentUser;
-if(!title||!summary||!content){msg.textContent="শিরোনাম, ছোট বিবরণ ও সম্পূর্ণ গল্প পূরণ করুন।";return;}if(!user||user.uid!==ADMIN_UID){msg.textContent="অ্যাডমিন লগইন পাওয়া যায়নি। আবার লগইন করুন।";return;}
-if(imageFile&&imageInput){msg.textContent="ছবি ফাইল অথবা ছবির URL—একটি বেছে নিন।";return;}if(audioFile&&audioInput){msg.textContent="অডিও ফাইল অথবা অডিও URL—একটি বেছে নিন।";return;}
-if(imageFile&&imageFile.size>5*1024*1024){msg.textContent="ছবির আকার ৫ MB-এর বেশি।";return;}if(audioFile&&audioFile.size>20*1024*1024){msg.textContent="অডিওর আকার ২০ MB-এর বেশি।";return;}
-$("publishBtn").disabled=true;msg.textContent="গল্প ও মিডিয়া প্রস্তুত হচ্ছে…";
-try{const imageUrl=imageFile?await uploadMedia(imageFile,"story-images"):imageInput;const audioUrl=audioFile?await uploadMedia(audioFile,"story-audio"):audioInput;
-await addDoc(collection(db,"stories"),{title,category,summary,text:content,imageUrl:imageUrl||"",audioUrl:audioUrl||"",published:true,createdAt:serverTimestamp()});
-$("title").value="";$("summary").value="";$("storyText").value="";$("imageUrl").value="";$("audioUrl").value="";$("coverFile").value="";$("audioFile").value="";$("coverPreview").style.display="none";msg.textContent="সফল! গল্পটি অনলাইনে প্রকাশ হয়েছে।";}catch(e){console.error(e);msg.textContent="প্রকাশ করা যায়নি: "+(e.code==="storage/unauthorized"?"Firebase Storage-এর নিরাপত্তা নিয়মে আপলোড অনুমতি নেই। URL দিয়ে চেষ্টা করুন।":e.message); }finally{$("publishBtn").disabled=false;}};
-</script></body></html>
+if(!title||!summary||!content){msg.textContent="শিরোনাম, ছোট বিবরণ ও সম্পূর্ণ গল্প পূরণ করুন।";return;}if(!user||user.uid!==ADMIN_UID){msg.textContent="Firebase অ্যাডমিন লগইন পাওয়া যায়নি।";return;}
+if(imageFile&&imageInput){msg.textContent="ছবি ফাইল অথবা ছবির URL—একটি দিন।";return;}if(audioFile&&audioInput){msg.textContent="অডিও ফাইল অথবা অডিও URL—একটি দিন।";return;}
+if(imageFile&&(!["image/jpeg","image/png","image/webp"].includes(imageFile.type)||imageFile.size>5*1024*1024)){msg.textContent="JPG/PNG/WebP ছবি দিন; সর্বোচ্চ ৫ MB।";return;}
+if(audioFile&&(!["audio/mpeg","audio/mp4","audio/aac","audio/wav","audio/ogg","audio/webm"].includes(audioFile.type)||audioFile.size>20*1024*1024)){msg.textContent="সমর্থিত অডিও ফাইল দিন; সর্বোচ্চ ২০ MB।";return;}
+if((imageFile||audioFile)&&!((await supabase.auth.getSession()).data.session?.user?.id===SUPABASE_ADMIN_UID)){msg.textContent="ফাইল আপলোডের আগে Supabase-এ লগইন করুন। URL ব্যবহার করলে Supabase লগইন লাগবে না।";return;}
+$("publishBtn").disabled=true;let uploadedImage=null,uploadedAudio=null;msg.textContent="গল্প ও মিডিয়া প্রস্তুত হচ্ছে…";
+try{let imageUrl=imageInput,audioUrl=audioInput,imagePath="",audioPath="";
+if(imageFile){msg.textContent="কভার ছবি আপলোড হচ্ছে…";uploadedImage=await uploadSupabaseFile("Rohossorat-image",imageFile);imageUrl=uploadedImage.url;imagePath=uploadedImage.path;}
+if(audioFile){msg.textContent="অডিও আপলোড হচ্ছে…";uploadedAudio=await uploadSupabaseFile("Rohossorat-audio",audioFile);audioUrl=uploadedAudio.url;audioPath=uploadedAudio.path;}
+await addDoc(collection(db,"stories"),{title,category,summary,text:content,content,imageUrl:imageUrl||"",imagePath,audioUrl:audioUrl||"",audioPath,published:true,createdAt:serverTimestamp()});
+$("title").value="";$("summary").value="";$("storyText").value="";$("imageUrl").value="";$("audioUrl").value="";$("coverFile").value="";$("audioFile").value="";$("coverPreview").style.display="none";msg.textContent="সফল! গল্প, ছবি ও অডিও Firestore-এ সংরক্ষিত হয়েছে। অডিও URL থাকলে গল্পের পাতায় প্লেয়ার দেখা যাবে।";
+}catch(e){console.error(e);if(uploadedImage)await supabase.storage.from("Rohossorat-image").remove([uploadedImage.path]);if(uploadedAudio)await supabase.storage.from("Rohossorat-audio").remove([uploadedAudio.path]);msg.textContent="প্রকাশ করা যায়নি: "+(e.message||"অজানা সমস্যা");}finally{$("publishBtn").disabled=false;}};
+</script>
+</body></html>
