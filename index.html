@@ -201,10 +201,9 @@ footer{margin-top:78px;padding:36px 0 52px}
  <div class="language-tools" aria-label="ওয়েবসাইটের ভাষা পরিবর্তন">
   <label for="siteLanguage">🌐 ভাষা নির্বাচন</label>
   <select id="siteLanguage" aria-label="যে ভাষায় পড়তে চান">
-   <option value="en" selected>English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
+   <option value="bn" selected>বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
   </select>
-  <button class="btn alt" id="translateSiteBtn" type="button">অনুবাদ করুন</button>
-  <p class="hint">Google Translate-এর মাধ্যমে আরও উপলভ্য ভাষাও বেছে নিতে পারবেন।</p>
+  <p class="hint">ভাষা নির্বাচন করলেই অনুবাদ শুরু হবে। বাংলা বেছে নিলে মূল বাংলা পেজে ফিরবেন।</p>
  </div>
 </div></header>
 <main class="wrap">
@@ -348,12 +347,18 @@ function render(){
 document.getElementById("storySearch").addEventListener("input",render);
 document.getElementById("categoryFilter").addEventListener("change",render);
 
-// Translate the currently open page/story through Google Translate.
-// This does not require an API key and leaves the original Bengali content unchanged.
-document.getElementById("translateSiteBtn").addEventListener("click",()=>{
- const language=document.getElementById("siteLanguage").value||"en";
- const target="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(location.href);
- window.open(target,"_blank","noopener,noreferrer");
+// Translate the current page or story when a reader selects a language.
+// Bengali remains the source language; Google provides the translated view without changing stored story text.
+document.getElementById("siteLanguage").addEventListener("change",(event)=>{
+ const language=event.target.value||"bn";
+ const canonical=document.querySelector('link[rel="canonical"]');
+ const originalUrl=canonical&&canonical.href?canonical.href:(location.origin+location.pathname+location.search);
+ if(language==="bn"){
+  location.assign(originalUrl);
+  return;
+ }
+ const target="https://translate.google.com/translate?sl=bn&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(originalUrl);
+ location.assign(target);
 });
 let currentStory=null;
 function openStory(storyId,updateUrl=false){
