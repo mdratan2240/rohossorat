@@ -20,6 +20,9 @@
 <meta property="og:locale" content="bn_BD">
 <meta property="og:site_name" content="রহস্যরাত">
 <meta property="og:url" content="https://imaginative-squirrel-3fbfd1.netlify.app/">
+<script type="application/ld+json" id="site-jsonld">
+{"@context":"https://schema.org","@type":"WebSite","name":"রহস্যরাত","url":"https://imaginative-squirrel-3fbfd1.netlify.app/","inLanguage":"bn-BD","description":"বাংলা ভূত, জিন ও রহস্যের মৌলিক কল্পকাহিনির ওয়েবসাইট।"}
+</script>
 <style>
 :root{
  --bg:#080910;--panel:#111522;--panel2:#171d2d;--text:#f4f6ff;--muted:#a8b0c5;
@@ -307,10 +310,12 @@ function currentStoryIdFromUrl(){
  return new URL(location.href).searchParams.get('story');
 }
 function setMeta(selector,attribute,value){let el=document.querySelector(selector);if(!el){el=document.createElement('meta');const parts=selector.match(/\[(name|property)=["']?([^\]"']+)/);if(parts)el.setAttribute(parts[1],parts[2]);document.head.appendChild(el);}el.setAttribute(attribute,value);}
+function setOptionalMeta(selector,attribute,value){if(value)setMeta(selector,attribute,value);else document.querySelector(selector)?.remove();}
 function setStorySEO(story){
  const title=(story.title||'বাংলা রহস্যের গল্প')+' | রহস্যরাত';
  const description=String(story.summary||('রহস্যরাতে পড়ুন '+(story.title||'')+'—বাংলা ভূত, জিন ও রহস্যের গল্প।')).replace(/\s+/g,' ').slice(0,155);
  const canonical=SITE_URL+storyUrl(story.id);
+ const image=typeof story.imageUrl==='string'&&/^https:\/\//i.test(story.imageUrl)?story.imageUrl:'';
  document.title=title;
  setMeta('meta[name="description"]','content',description);
  setMeta('meta[property="og:title"]','content',title);
@@ -318,14 +323,27 @@ function setStorySEO(story){
  setMeta('meta[property="og:url"]','content',canonical);
  setMeta('meta[name="twitter:title"]','content',title);
  setMeta('meta[name="twitter:description"]','content',description);
+ setMeta('meta[name="twitter:card"]','content',image?'summary_large_image':'summary');
+ setOptionalMeta('meta[property="og:image"]','content',image);
+ setOptionalMeta('meta[name="twitter:image"]','content',image);
  let link=document.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.appendChild(link);}link.href=canonical;
  let ld=document.getElementById('story-jsonld');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='story-jsonld';document.head.appendChild(ld);}
- ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article','headline':story.title||'রহস্যরাতের গল্প','description':description,'inLanguage':'bn-BD','mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'রহস্যরাত','url':SITE_URL}});
+ const article={'@context':'https://schema.org','@type':'Article','headline':story.title||'রহস্যরাতের গল্প','description':description,'inLanguage':'bn-BD','mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'রহস্যরাত','url':SITE_URL}};
+ if(image)article.image=[image];
+ ld.textContent=JSON.stringify(article);
 }
 function resetHomeSEO(){
  document.title='রহস্যরাত | বাংলা রহস্য, ভূত ও জিনের গল্প';
  const d='রহস্যরাতে পড়ুন বাংলা রহস্যের গল্প, ভৌতিক গল্প, ভূতের গল্প, জিনের গল্প ও গ্রামের অজানা কাহিনি। মৌলিক বাংলা অতিপ্রাকৃত কল্পকাহিনির নতুন গল্প আবিষ্কার করুন।';
  setMeta('meta[name="description"]','content',d);
+ setMeta('meta[property="og:title"]','content','রহস্যরাত | বাংলা রহস্য, ভূত ও জিনের গল্প');
+ setMeta('meta[property="og:description"]','content',d);
+ setMeta('meta[property="og:url"]','content',SITE_URL+'/');
+ setMeta('meta[name="twitter:title"]','content','রহস্যরাত | বাংলা রহস্য, ভূত ও জিনের গল্প');
+ setMeta('meta[name="twitter:description"]','content',d);
+ setMeta('meta[name="twitter:card"]','content','summary');
+ setOptionalMeta('meta[property="og:image"]','content','');
+ setOptionalMeta('meta[name="twitter:image"]','content','');
  const c=document.querySelector('link[rel="canonical"]');if(c)c.href=SITE_URL+'/';
  const ld=document.getElementById('story-jsonld');if(ld)ld.remove();
 }
