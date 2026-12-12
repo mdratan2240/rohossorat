@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "রহস্যরাত",
+  "short_name": "রহস্যরাত",
+  "description": "বাংলা ভূত, জিন ও রহস্যের গল্প",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0a13",
+  "theme_color": "#0b0a13",
+  "icons": [
+    {"src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
