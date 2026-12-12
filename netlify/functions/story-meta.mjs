@@ -15,15 +15,14 @@ function field(fields, name) {
   return "";
 }
 function setMeta(html, key, value, attribute = "property") {
-  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const re = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\\\"]" + escapedKey + "[\\\"])[^>]*>", "i");
+  const re = new RegExp("<meta\\b(?=[^>]*\\b" + attribute + "=[\"']" + key + "[\"'])[^>]*>", "i");
   const tag = '<meta ' + attribute + '="' + esc(key) + '" content="' + esc(value) + '">';
-  return re.test(html) ? html.replace(re, tag) : html.replace("</head>", "  " + tag + "\\n</head>");
+  return re.test(html) ? html.replace(re, tag) : html.replace("</head>", "  " + tag + "\n</head>");
 }
-function setCanonical(html, url) {
-  const tag = '<link rel="canonical" href="' + esc(url) + '">';
-  const re = /<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/i;
-  return re.test(html) ? html.replace(re, tag) : html.replace("</head>", "  " + tag + "\\n</head>");
+function setCanonical(html, canonicalUrl) {
+  const tag = '<link rel="canonical" href="' + esc(canonicalUrl) + '">';
+  const re = /<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i;
+  return re.test(html) ? html.replace(re, tag) : html.replace("</head>", "  " + tag + "\n</head>");
 }
 
 export default async (request) => {
@@ -55,13 +54,13 @@ export default async (request) => {
     }
     const titleText = String(field(fields, "title") || "বাংলা রহস্যের গল্প").trim();
     const summaryText = String(field(fields, "summary") || ("রহস্যরাতে পড়ুন " + titleText + "—বাংলা ভূত, জিন ও রহস্যের গল্প।"))
-      .replace(/\\s+/g, " ").slice(0, 200);
+      .replace(/\s+/g, " ").slice(0, 200);
     const image = String(field(fields, "imageUrl") || field(fields, "coverImageUrl") || "");
-    const imageUrl = /^https:\\/\\//i.test(image) ? image : "";
+    const imageUrl = /^https:\/\//i.test(image) ? image : "";
     const canonical = SITE_URL + "/story/" + encodeURIComponent(id);
     const title = titleText + " | রহস্যরাত";
 
-    html = html.replace(/<title>[^<]*<\\/title>/i, "<title>" + esc(title) + "</title>");
+    html = html.replace(/<title>[^<]*<\/title>/i, "<title>" + esc(title) + "</title>");
     html = setMeta(html, "description", summaryText, "name");
     html = setMeta(html, "og:title", title);
     html = setMeta(html, "og:description", summaryText);
@@ -78,8 +77,8 @@ export default async (request) => {
       html = setMeta(html, "twitter:image", imageUrl, "name");
       html = setMeta(html, "og:image:alt", title);
     } else {
-      html = html.replace(/<meta\\b(?=[^>]*\\bproperty=["']og:image["'])[^>]*>/ig, "");
-      html = html.replace(/<meta\\b(?=[^>]*\\bname=["']twitter:image["'])[^>]*>/ig, "");
+      html = html.replace(/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*>/ig, "");
+      html = html.replace(/<meta\b(?=[^>]*\bname=["']twitter:image["'])[^>]*>/ig, "");
     }
 
     const article = {
@@ -94,11 +93,9 @@ export default async (request) => {
     };
     const jsonLd = JSON.stringify(article).replace(/</g, "\\u003c");
     const script = '<script type="application/ld+json" id="story-jsonld">' + jsonLd + "</script>";
-    if (/<script\\b[^>]*id=["']story-jsonld["'][^>]*>[\\s\\S]*?<\\/script>/i.test(html)) {
-      html = html.replace(/<script\\b[^>]*id=["']story-jsonld["'][^>]*>[\\s\\S]*?<\\/script>/i, script);
-    } else {
-      html = html.replace("</head>", "  " + script + "\\n</head>");
-    }
+    const storyLdPattern = /<script\b[^>]*id=["']story-jsonld["'][^>]*>[\s\S]*?<\/script>/i;
+    if (storyLdPattern.test(html)) html = html.replace(storyLdPattern, script);
+    else html = html.replace("</head>", "  " + script + "\n</head>");
 
     return new Response(html, {
       status: 200,
@@ -108,7 +105,7 @@ export default async (request) => {
         "x-robots-tag": "index, follow, max-image-preview:large"
       }
     });
-  } catch (error) {
+  } catch {
     return new Response("Story page temporarily unavailable.", {
       status: 502,
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
