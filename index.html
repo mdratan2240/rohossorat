@@ -218,7 +218,7 @@ footer{margin-top:78px;padding:36px 0 52px}
  <div class="note">সম্পাদকীয় নোট: এখানে প্রকাশিত গল্পগুলো বিনোদনের উদ্দেশ্যে লেখা কল্পকাহিনি। বাস্তব ঘটনা হিসেবে দাবি করার আগে তথ্য যাচাই করুন এবং অন্যের লেখা/ছবি অনুমতি ছাড়া ব্যবহার করবেন না।</div>
 </section>
 <section id="stories">
- <div class="sectionhead"><h2>📚 গল্পের সংগ্রহ</h2><p id="storyCount">৩টি নমুনা গল্প</p></div>
+ <div class="sectionhead"><h2>📚 গল্পের সংগ্রহ</h2><p id="storyCount">৪টি নমুনা গল্প</p></div>
  <p id="storyLoadMessage" class="hint" style="display:none"></p>
  <div class="story-filters"><div class="searchbar" style="flex:1;min-width:min(100%,240px)"><input id="storySearch" type="search" placeholder="🔎 গল্পের নাম, বিভাগ বা বিষয় লিখে খুঁজুন…" aria-label="গল্প খুঁজুন"></div><select id="categoryFilter" aria-label="বিভাগ অনুযায়ী গল্প দেখুন"><option value="">সব বিভাগের গল্প</option></select></div>
  <div class="grid" id="storyGrid"></div>
@@ -354,7 +354,7 @@ function render(){
  const select=document.getElementById("categoryFilter");
  if(select){const selected=select.value;const categories=[...new Set(all.map(s=>String(s.category||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"bn"));select.innerHTML='<option value="">সব বিভাগের গল্প</option>'+categories.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join("");select.value=categories.includes(selected)?selected:"";}
  const activeCategory=select?.value||category;
- const stories=all.filter(s=>(!activeCategory||String(s.category||"")===activeCategory)&&(!term||[s.title,s.category,s.summary].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))));
+ const stories=all.filter(s=>(!activeCategory||String(s.category||"")===activeCategory)&&(!term||[s.title,s.category,s.summary,s.text,s.content].some(value=>String(value||"").toLocaleLowerCase("bn").includes(term))));
  document.getElementById("storyCount").textContent=term
   ? stories.length+"টি গল্প পাওয়া গেছে (মোট "+all.length+"টি)"
   : all.length+"টি গল্প";
