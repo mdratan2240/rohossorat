@@ -1,7 +1,8 @@
 -- রহস্যরাত: নতুন Supabase Storage প্রস্তুতি
 -- Run once in the NEW project's SQL Editor.
--- Public visitors can read published media; signed-in users can upload/manage files.
--- No service-role key is used in the website.
+-- Public visitors can read media. Only the owner's signed-in Supabase account
+-- (mdmobile2020@gmail.com) can upload, update, or delete media.
+-- Never place a service-role/secret key in the website.
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values
@@ -20,21 +21,33 @@ on storage.objects for select
 to public
 using (bucket_id in ('Rohossorat-image', 'Rohossorat-audio'));
 
-drop policy if exists "Rohossorat signed-in media upload" on storage.objects;
-create policy "Rohossorat signed-in media upload"
+drop policy if exists "Rohossorat owner media upload" on storage.objects;
+create policy "Rohossorat owner media upload"
 on storage.objects for insert
 to authenticated
-with check (bucket_id in ('Rohossorat-image', 'Rohossorat-audio'));
+with check (
+  bucket_id in ('Rohossorat-image', 'Rohossorat-audio')
+  and (auth.jwt() ->> 'email') = 'mdmobile2020@gmail.com'
+);
 
-drop policy if exists "Rohossorat signed-in media update" on storage.objects;
-create policy "Rohossorat signed-in media update"
+drop policy if exists "Rohossorat owner media update" on storage.objects;
+create policy "Rohossorat owner media update"
 on storage.objects for update
 to authenticated
-using (bucket_id in ('Rohossorat-image', 'Rohossorat-audio'))
-with check (bucket_id in ('Rohossorat-image', 'Rohossorat-audio'));
+using (
+  bucket_id in ('Rohossorat-image', 'Rohossorat-audio')
+  and (auth.jwt() ->> 'email') = 'mdmobile2020@gmail.com'
+)
+with check (
+  bucket_id in ('Rohossorat-image', 'Rohossorat-audio')
+  and (auth.jwt() ->> 'email') = 'mdmobile2020@gmail.com'
+);
 
-drop policy if exists "Rohossorat signed-in media delete" on storage.objects;
-create policy "Rohossorat signed-in media delete"
+drop policy if exists "Rohossorat owner media delete" on storage.objects;
+create policy "Rohossorat owner media delete"
 on storage.objects for delete
 to authenticated
-using (bucket_id in ('Rohossorat-image', 'Rohossorat-audio'));
+using (
+  bucket_id in ('Rohossorat-image', 'Rohossorat-audio')
+  and (auth.jwt() ->> 'email') = 'mdmobile2020@gmail.com'
+);
