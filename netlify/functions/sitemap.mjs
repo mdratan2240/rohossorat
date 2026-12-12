@@ -3,7 +3,10 @@
 // Firestore Security Rules remain the access-control boundary.
 export default async () => {
   const siteUrl = "https://imaginative-squirrel-3fbfd1.netlify.app";
-  const apiKey = process.env.FIREBASE_API_KEY;
+  // Firebase web API keys are public client identifiers; Firestore Security Rules protect the data.
+  // Keep the environment override, but fall back to the same public key already used by the website
+  // so a blank/missing Netlify variable does not disable the sitemap.
+  const apiKey = process.env.FIREBASE_API_KEY || "AIzaSyC_lZefztbEF4W9LDrci9YeFqslHPRyqFw";
 
   if (!apiKey) {
     return new Response("FIREBASE_API_KEY is not configured.", {

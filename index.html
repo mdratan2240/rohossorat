@@ -20,6 +20,9 @@
 <meta property="og:locale" content="bn_BD">
 <meta property="og:site_name" content="রহস্যরাত">
 <meta property="og:url" content="https://imaginative-squirrel-3fbfd1.netlify.app/">
+<script type="application/ld+json" id="site-jsonld">
+{"@context":"https://schema.org","@type":"WebSite","name":"রহস্যরাত","url":"https://imaginative-squirrel-3fbfd1.netlify.app/","inLanguage":"bn-BD","description":"বাংলা ভূত, জিন ও রহস্যের মৌলিক কল্পকাহিনির ওয়েবসাইট।"}
+</script>
 <style>
 :root{
  --bg:#080910;--panel:#111522;--panel2:#171d2d;--text:#f4f6ff;--muted:#a8b0c5;
@@ -201,10 +204,9 @@ footer{margin-top:78px;padding:36px 0 52px}
  <div class="language-tools" aria-label="ওয়েবসাইটের ভাষা পরিবর্তন">
   <label for="siteLanguage">🌐 ভাষা নির্বাচন</label>
   <select id="siteLanguage" aria-label="যে ভাষায় পড়তে চান">
-   <option value="en" selected>English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
+   <option value="bn" selected>বাংলা</option><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option><option value="ne">नेपाली</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option><option value="it">Italiano</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="fa">فارسی</option><option value="sw">Kiswahili</option>
   </select>
-  <button class="btn alt" id="translateSiteBtn" type="button">অনুবাদ করুন</button>
-  <p class="hint">Google Translate-এর মাধ্যমে আরও উপলভ্য ভাষাও বেছে নিতে পারবেন।</p>
+  <p class="hint">ভাষা নির্বাচন করলেই অনুবাদ শুরু হবে। বাংলা বেছে নিলে মূল বাংলা পেজে ফিরবেন।</p>
  </div>
 </div></header>
 <main class="wrap">
@@ -237,7 +239,7 @@ footer{margin-top:78px;padding:36px 0 52px}
 </section>
 
 </main>
-<footer><div class="wrap">© রহস্যরাত • বাংলা ভৌতিক ও রহস্য কল্পকাহিনি</div></footer>
+<footer><div class="wrap">© রহস্যরাত • বাংলা ভৌতিক ও রহস্য কল্পকাহিনি <span aria-hidden="true">·</span> <a href="/privacy">গোপনীয়তা নীতি</a></div></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
@@ -308,10 +310,12 @@ function currentStoryIdFromUrl(){
  return new URL(location.href).searchParams.get('story');
 }
 function setMeta(selector,attribute,value){let el=document.querySelector(selector);if(!el){el=document.createElement('meta');const parts=selector.match(/\[(name|property)=["']?([^\]"']+)/);if(parts)el.setAttribute(parts[1],parts[2]);document.head.appendChild(el);}el.setAttribute(attribute,value);}
+function setOptionalMeta(selector,attribute,value){if(value)setMeta(selector,attribute,value);else document.querySelector(selector)?.remove();}
 function setStorySEO(story){
  const title=(story.title||'বাংলা রহস্যের গল্প')+' | রহস্যরাত';
  const description=String(story.summary||('রহস্যরাতে পড়ুন '+(story.title||'')+'—বাংলা ভূত, জিন ও রহস্যের গল্প।')).replace(/\s+/g,' ').slice(0,155);
  const canonical=SITE_URL+storyUrl(story.id);
+ const image=typeof story.imageUrl==='string'&&/^https:\/\//i.test(story.imageUrl)?story.imageUrl:'';
  document.title=title;
  setMeta('meta[name="description"]','content',description);
  setMeta('meta[property="og:title"]','content',title);
@@ -319,14 +323,27 @@ function setStorySEO(story){
  setMeta('meta[property="og:url"]','content',canonical);
  setMeta('meta[name="twitter:title"]','content',title);
  setMeta('meta[name="twitter:description"]','content',description);
+ setMeta('meta[name="twitter:card"]','content',image?'summary_large_image':'summary');
+ setOptionalMeta('meta[property="og:image"]','content',image);
+ setOptionalMeta('meta[name="twitter:image"]','content',image);
  let link=document.querySelector('link[rel="canonical"]');if(!link){link=document.createElement('link');link.rel='canonical';document.head.appendChild(link);}link.href=canonical;
  let ld=document.getElementById('story-jsonld');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='story-jsonld';document.head.appendChild(ld);}
- ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Article','headline':story.title||'রহস্যরাতের গল্প','description':description,'inLanguage':'bn-BD','mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'রহস্যরাত','url':SITE_URL}});
+ const article={'@context':'https://schema.org','@type':'Article','headline':story.title||'রহস্যরাতের গল্প','description':description,'inLanguage':'bn-BD','mainEntityOfPage':canonical,'publisher':{'@type':'Organization','name':'রহস্যরাত','url':SITE_URL}};
+ if(image)article.image=[image];
+ ld.textContent=JSON.stringify(article);
 }
 function resetHomeSEO(){
  document.title='রহস্যরাত | বাংলা রহস্য, ভূত ও জিনের গল্প';
  const d='রহস্যরাতে পড়ুন বাংলা রহস্যের গল্প, ভৌতিক গল্প, ভূতের গল্প, জিনের গল্প ও গ্রামের অজানা কাহিনি। মৌলিক বাংলা অতিপ্রাকৃত কল্পকাহিনির নতুন গল্প আবিষ্কার করুন।';
  setMeta('meta[name="description"]','content',d);
+ setMeta('meta[property="og:title"]','content','রহস্যরাত | বাংলা রহস্য, ভূত ও জিনের গল্প');
+ setMeta('meta[property="og:description"]','content',d);
+ setMeta('meta[property="og:url"]','content',SITE_URL+'/');
+ setMeta('meta[name="twitter:title"]','content','রহস্যরাত | বাংলা রহস্য, ভূত ও জিনের গল্প');
+ setMeta('meta[name="twitter:description"]','content',d);
+ setMeta('meta[name="twitter:card"]','content','summary');
+ setOptionalMeta('meta[property="og:image"]','content','');
+ setOptionalMeta('meta[name="twitter:image"]','content','');
  const c=document.querySelector('link[rel="canonical"]');if(c)c.href=SITE_URL+'/';
  const ld=document.getElementById('story-jsonld');if(ld)ld.remove();
 }
@@ -348,12 +365,18 @@ function render(){
 document.getElementById("storySearch").addEventListener("input",render);
 document.getElementById("categoryFilter").addEventListener("change",render);
 
-// Translate the currently open page/story through Google Translate.
-// This does not require an API key and leaves the original Bengali content unchanged.
-document.getElementById("translateSiteBtn").addEventListener("click",()=>{
- const language=document.getElementById("siteLanguage").value||"en";
- const target="https://translate.google.com/translate?sl=auto&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(location.href);
- window.open(target,"_blank","noopener,noreferrer");
+// Translate the current page or story when a reader selects a language.
+// Bengali remains the source language; Google provides the translated view without changing stored story text.
+document.getElementById("siteLanguage").addEventListener("change",(event)=>{
+ const language=event.target.value||"bn";
+ const canonical=document.querySelector('link[rel="canonical"]');
+ const originalUrl=canonical&&canonical.href?canonical.href:(location.origin+location.pathname+location.search);
+ if(language==="bn"){
+  location.assign(originalUrl);
+  return;
+ }
+ const target="https://translate.google.com/translate?sl=bn&tl="+encodeURIComponent(language)+"&u="+encodeURIComponent(originalUrl);
+ location.assign(target);
 });
 let currentStory=null;
 function openStory(storyId,updateUrl=false){
