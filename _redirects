@@ -1,6 +1,6 @@
 # Serve the Bengali privacy policy at a clean URL.
 /privacy  /privacy.html  200!
-# Serve each story route through the app so the published story is rendered.
-/story/*  /index.html  200
+# Render story-specific title, description and social preview metadata on the server.
+/story/*  /.netlify/functions/story-meta?id=:splat  200!
 # Force the dynamic function to take precedence over the existing static sitemap.xml.
 /sitemap.xml  /.netlify/functions/sitemap  200!
